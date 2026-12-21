@@ -31,8 +31,8 @@ p{margin:0 0 14px}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* cursor: 3D snowboarder head */
-#tcur{position:fixed;left:0;top:0;width:44px;height:52px;margin:-26px 0 0 -22px;pointer-events:none;z-index:100;display:none;fill:none;stroke:#fff;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round;mix-blend-mode:difference;overflow:visible}
+/* cursor: 2D tree, hotspot at the tip */
+#tcur{position:fixed;left:0;top:0;width:44px;height:52px;margin:-3px 0 0 -22px;transform-origin:22px 3px;pointer-events:none;z-index:100;display:none;fill:none;stroke:#fff;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round;mix-blend-mode:difference;overflow:visible}
 #tcur g{transform-box:view-box}#tTop{transform-origin:24px 23px}#tBot{transform-origin:24px 38px}
 .ctag{position:fixed;left:0;top:0;pointer-events:none;z-index:101;display:none;background:var(--pink);color:#000;font:700 13px var(--b);padding:6px 12px;border-radius:999px;margin:30px 0 0 26px;opacity:0;transition:opacity .2s;white-space:nowrap}
 .ctag.on{opacity:1}
@@ -956,7 +956,7 @@ try{
 const t0=performance.now();
 const loop=now=>{
   const time=(now-t0)/1000;
-  const nx=c.x+(mouse.x-c.x)*.2,ny=c.y+(mouse.y-c.y)*.2;c.vx+=((nx-c.x)-c.vx)*.3;c.vy+=((ny-c.y)-c.vy)*.3;c.x=nx;c.y=ny;
+  const nx=mouse.x,ny=mouse.y;c.vx+=((nx-c.x)-c.vx)*.3;c.vy+=((ny-c.y)-c.vy)*.3;c.x=nx;c.y=ny;
   if(FINE){const tr=`translate(${c.x}px,${c.y}px)`;treeFrame();ctag.style.transform=tr}
   if(FINE&&!RM)for(const d of disp){if(!d.s.offsetParent)continue;
     const dx=mouse.x-d.cx,dy=mouse.y-d.cy,dist=Math.sqrt(dx*dx+dy*dy),k=Math.max(0,1-dist/360);
